@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Be My Valentine? 💝</title>
+
+  <style>
+    :root {
+      --bg-start: #ffafbd;
+      --bg-end: #ffc3a0;
+      --btn-bg: #ff6b6b;
+      --btn-hover: #ff8787;
+      --text-color: #ff4757;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--text-color);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+      z-index: 10;
+    }
+
+    button {
+      background: var(--btn-bg);
+      border: none;
+      padding: 12px 25px;
+      margin: 10px;
+      border-radius: 30px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: var(--btn-hover);
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Floating emojis */
+    .float {
+      position: absolute;
+      bottom: -50px;
+      animation: floatUp 15s linear infinite;
+      opacity: 0.8;
+      font-size: 24px;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateX(0) translateY(0);
+      }
+      to {
+        transform: translateX(50px) translateY(-110vh);
+      }
+    }
+
+    /* Love meter */
+    input[type="range"] {
+      width: 100%;
+    }
+
+    .love-text {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* Celebration */
+    .celebration {
+      font-size: 1.8rem;
+      animation: pop 0.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    /* Dodging NO button */
+    #noBtnFinal {
+      position: absolute;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating background -->
+  <script>
+    const emojis = ['❤️','💖','💝','💗','💓','🧸','🐻'];
+    for (let i = 0; i < 30; i++) {
+      const span = document.createElement('span');
+      span.className = 'float';
+      span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.animationDuration = (10 + Math.random() * 10) + 's';
+      span.style.fontSize = (18 + Math.random() * 20) + 'px';
+      document.body.appendChild(span);
+    }
+  </script>
+
+  <div class="card">
+
+    <!-- Question 1 -->
+    <div id="q1">
+      <h1>Do you like me?</h1>
+      <button onclick="likeYes()">Yes</button>
+      <button onclick="likeNo()">No</button>
+      <p id="secret" class="hidden">I don't like you, I love you! ❤️</p>
+    </div>
+
+    <!-- Question 2 -->
+    <div id="q2" class="hidden">
+      <h1>How much do you love me?</h1>
+      <input type="range" min="0" max="10000" value="100" id="range" />
+      <div class="love-text" id="loveText">This much! 100%</div>
+      <button onclick="next()">Next ❤️</button>
+    </div>
+
+    <!-- Question 3 -->
+    <div id="q3" class="hidden">
+      <h1>Will you be my Valentine...?</h1>
+      <button onclick="finalYes()">Yes!</button>
+      <button id="noBtnFinal">No</button>
+    </div>
+
+    <!-- Celebration -->
+    <div id="celebrate" class="hidden">
+      <h1 class="celebration">Yay! I'm the luckiest person...</h1>
+      <p>Now come get your gift...</p>
+      <div>🎁💖🤗💝💋❤️💕</div>
+    </div>
+
+    <!-- Music -->
+    <div style="margin-top:15px;">
+      <button onclick="toggleMusic()" id="musicBtn">🎵 Play Music</button>
+    </div>
+
+  </div>
+
+  <audio id="music" loop>
+    <source src="YOUR_CLOUDINARY_URL_HERE" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const q1 = document.getElementById('q1');
+    const q2 = document.getElementById('q2');
+    const q3 = document.getElementById('q3');
+    const secret = document.getElementById('secret');
+    const range = document.getElementById('range');
+    const loveText = document.getElementById('loveText');
+    const noBtn = document.getElementById('noBtnFinal');
+    const celebrate = document.getElementById('celebrate');
+
+    function likeYes() {
+      q1.classList.add('hidden');
+      q2.classList.remove('hidden');
+    }
+
+    function likeNo() {
+      secret.classList.remove('hidden');
+    }
+
+    range.addEventListener('input', () => {
+      const val = range.value;
+      if (val > 5000) {
+        loveText.innerText = `WOOOOW You love me that much?? 🥰🚀💝 (${val}%)`;
+      } else if (val > 1000) {
+        loveText.innerText = `To infinity and beyond! 🚀💝 (${val}%)`;
+      } else if (val > 100) {
+        loveText.innerText = `And beyond! 🥰 (${val}%)`;
+      } else {
+        loveText.innerText = `This much! ${val}%`;
+      }
+    });
+
+    function next() {
+      q2.classList.add('hidden');
+      q3.classList.remove('hidden');
+    }
+
+    noBtn.addEventListener('mouseover', () => {
+      noBtn.style.left = Math.random() * 250 + 'px';
+      noBtn.style.top = Math.random() * 150 + 'px';
+    });
+
+    function finalYes() {
+      q3.classList.add('hidden');
+      celebrate.classList.remove('hidden');
+      explodeHearts();
+    }
+
+    function explodeHearts() {
+      for (let i = 0; i < 40; i++) {
+        const heart = document.createElement('div');
+        heart.innerText = '💖';
+        heart.style.position = 'absolute';
+        heart.style.left = '50%';
+        heart.style.top = '50%';
+        heart.style.fontSize = '24px';
+        heart.style.transform = `translate(-50%, -50%) scale(1.5)`;
+        heart.style.transition = '1s ease-out';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.top = Math.random() * 100 + 'vh';
+          heart.style.opacity = 0;
+        }, 10);
+
+        setTimeout(() => heart.remove(), 1200);
+      }
+    }
+
+    const music = document.getElementById('music');
+    const musicBtn = document.getElementById('musicBtn');
+    let playing = false;
+
+    function toggleMusic() {
+      if (!playing) {
+        music.volume = 0.5;
+        music.play();
+        musicBtn.innerText = '🔇 Stop Music';
+      } else {
+        music.pause();
+        musicBtn.innerText = '🎵 Play Music';
+      }
+      playing = !playing;
+    }
+  </script>
+
+</body>
+</html>
